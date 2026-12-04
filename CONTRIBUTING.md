@@ -6,20 +6,20 @@ For `scope` you have to use a scope that is relevant to the project and changes 
 - etc.
 
 
-Commits **must** follow these guidelines in order for `semantic-release` to create proper automated releases. 
-Furthermore, this format allows for easier to read commit history. Commits will be evaluated against the 
-[default release rules](https://github.com/semantic-release/commit-analyzer/blob/master/lib/default-release-rules.js) 
-of `semantic-release`. This means that:
+Commits **must** follow these guidelines in order for `release-please` to create proper automated releases.
+Furthermore, this format allows for easier to read commit history. Commits are evaluated by
+[release-please](https://github.com/googleapis/release-please#how-should-i-write-my-commits) to determine the next version. This means that:
 - `feat:` would be associated with a `minor` release;
 - `fix:` would be associated with a `patch` release;
-- If `BREAKING CHANGE` is included in the commit message, a `major` release will be triggered;
+- If `BREAKING CHANGE` is included in the commit message (or `!` is added after the type/scope), a `major` release will be triggered;
 - etc.
 
 If your commit closes/fixes any issues, please mention them in the footer of your commit message.
 
 ## Publishing a release
-Publishing releases is done automatically by `semantic-release`. This means that the `"version"` inside the `package.json` 
-file should **never** be updated manually as the version management is done by `semantic-release`.
+Releases are managed automatically by `release-please`. This means that the `"version"` inside the `package.json`
+file and the `CHANGELOG.md` should **never** be updated manually as the version management is done by `release-please`.
 
-A release publish is triggered by a push to the `production` branch. Merging a PR will immediately trigger this behavior. 
-This means that if there are many changes being made at once, the changes must be bundled (read 'merged') into the `main` branch first.
+Every push (merged PR) to the `main` branch triggers `release-please`, which opens or updates a release pull request containing
+the version bump and changelog for all releasable commits since the last release. Merging that release pull request creates
+the GitHub release and tag, and publishes the package to npm.
