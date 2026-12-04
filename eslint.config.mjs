@@ -1,5 +1,5 @@
 // @ts-check
-import stylistic from '@stylistic/eslint-plugin-ts'
+import stylistic from '@stylistic/eslint-plugin'
 import eslint from '@eslint/js'
 import tsEslint from 'typescript-eslint'
 import eslintPluginImport from 'eslint-plugin-import'
@@ -20,7 +20,14 @@ export default tsEslint.config(
       'semi': ['warn', 'never'],
       'quotes': ['error', 'single'],
       'import/extensions': ['error', 'never', { 'ts': 'always' }],
-      'stylistic/object-curly-spacing': ['error', 'always'],
+      'stylistic/list-style': ['error', {
+        overrides: {
+          '()': 'off',
+          '[]': 'off',
+          '<>': 'off',
+          '{}': { singleLine: { spacing: 'always' } }
+        }
+      }],
       '@typescript-eslint/no-empty-function': 'off',
       '@typescript-eslint/consistent-type-definitions': 'off',
       '@typescript-eslint/no-explicit-any': 'off',

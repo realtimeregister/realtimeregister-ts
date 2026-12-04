@@ -1,7 +1,8 @@
 import Base from '@/resources/Base.ts'
 import AcmeSubscription, {
   AcmeCredentials,
-  AcmeSubscriptionField, IAcmeGetCredentialsResponse,
+  AcmeSubscriptionField, 
+IAcmeGetCredentialsResponse,
   IAcmeSubscription,
   IAcmeSubscriptionCreate,
   IAcmeSubscriptionRenew,
@@ -43,7 +44,8 @@ export default class SslAcmeApi extends Base {
    */
   async list(params?: AcmeSubscriptionListParams, cancelToken?: CancelToken): Promise<Page<AcmeSubscription>> {
     return this.axios.get<IPage<IAcmeSubscription>>('/ssl/acme', {
-      params: this.listParamsToUrlParams(params), ...cancelToken
+      params: this.listParamsToUrlParams(params), 
+...cancelToken
     }).then(response => {
         const entities: AcmeSubscription[] = (response.data.entities ?? []).map(e => new AcmeSubscription(e))
         const { limit, offset, total } = response.data.pagination
