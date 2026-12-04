@@ -3,39 +3,19 @@ name: Release
 on:
   push:
     branches:
-      - main
+      - production
 
 permissions:
   contents: write
   issues: write
   pull-requests: write
+  id-token: write
 
 jobs:
-  release-please:
+  release:
     runs-on: ubuntu-latest
-    outputs:
-      release_created: ${{ steps.release.outputs.release_created }}
-      tag_name: ${{ steps.release.outputs.tag_name }}
-    steps:
-      - name: Release please
-        id: release
-        uses: googleapis/release-please-action@v5
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          config-file: release-please-config.json
-          manifest-file: .release-please-manifest.json
-
-  publish:
-    needs: release-please
-    if: ${{ needs.release-please.outputs.release_created == 'true' }}
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
     steps:
       - uses: actions/checkout@v7
-        with:
-          ref: ${{ needs.release-please.outputs.tag_name }}
       - name: Install pnpm
         uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
@@ -43,14 +23,13 @@ jobs:
           node-version: 22
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
-          registry-url: https://registry.npmjs.org
-      - name: Update npm for trusted publishing
-        run: npm install -g npm@^11.5.1
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Building
         run: pnpm run build
       - name: Running audit
         run: pnpm audit --prod
-      - name: Publish to npm
-        run: npm publish --provenance --access public
+      - name: Semantic release
+        run: npx semantic-release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
