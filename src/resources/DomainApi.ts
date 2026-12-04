@@ -1,7 +1,8 @@
 import Base from '@/resources/Base.ts'
 import Domain, {
   DomainField,
-  IDomain, IDomainCheckResponse,
+  IDomain, 
+IDomainCheckResponse,
   IDomainPushTransfer,
   IDomainRegister,
   IDomainRenew,
