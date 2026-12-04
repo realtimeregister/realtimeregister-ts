@@ -1,0 +1,13 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "release-type": "node",
+  "include-v-in-tag": false,
+  "include-component-in-tag": false,
+  "last-release-sha": "a04db3e2f0c365668eb2fcfa79aed7e6f3c9302b",
+  "packages": {
+    ".": {
+      "package-name": "@realtimeregister/api",
+      "changelog-path": "CHANGELOG.md"
+    }
+  }
+}
