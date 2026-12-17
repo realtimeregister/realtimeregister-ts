@@ -57,6 +57,13 @@ export class ObjectDoesNotExist extends ApiException {
 }
 
 export class ObjectExists extends ApiException {
+  /** The ID of the conflicting process, when the existing object is a process */
+  processId?: number
+
+  constructor (response: AxiosResponse) {
+    super(response)
+    this.processId = response.data.processId ?? undefined
+  }
 }
 
 export class ProcessError extends ApiException {
